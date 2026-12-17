@@ -1,0 +1,24 @@
+/* MessagesComponent's private CSS styles */
+:host {
+  display: block;
+  margin-top: 2.5rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+}
+
+button.clear {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+:host > div > div {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  padding-left: 0.25rem;
+}

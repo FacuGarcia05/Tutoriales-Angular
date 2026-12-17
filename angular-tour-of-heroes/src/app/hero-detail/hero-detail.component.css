@@ -1,0 +1,49 @@
+/* HeroDetailComponent's private CSS styles */
+:host {
+  display: block;
+  max-width: 30rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+}
+
+:host > div > div {
+  margin-bottom: 0.85rem;
+}
+
+label {
+  color: #435960;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+input {
+  font-size: 1rem;
+  padding: 0.55rem 0.75rem;
+  width: 100%;
+  max-width: 22rem;
+  border-radius: 6px;
+}
+
+button {
+  margin-top: 0.75rem;
+  margin-right: 0.5rem;
+  background-color: #eee;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background-color: #cfd8dc;
+}
+
+button:disabled {
+  background-color: #eee;
+  color: #ccc;
+  cursor: auto;
+}

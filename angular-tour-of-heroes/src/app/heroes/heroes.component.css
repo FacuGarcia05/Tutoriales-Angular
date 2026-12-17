@@ -1,0 +1,111 @@
+/* HeroesComponent's private CSS styles */
+:host {
+  display: block;
+  max-width: 28rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  margin: 0.35rem 0 1rem;
+  border-radius: 6px;
+}
+
+.heroes {
+  margin: 0 0 2rem;
+  list-style-type: none;
+  padding: 0;
+  width: 100%;
+}
+
+.heroes li {
+  position: relative;
+  left: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 0.5rem;
+  transition: left 0.12s ease;
+}
+
+.heroes li:hover {
+  left: 0.15em;
+}
+
+.heroes a {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  color: #333;
+  text-decoration: none;
+  background-color: #EEE;
+  padding: 0.5rem 0.85rem 0.5rem 0;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.heroes a:hover {
+  color: #2c3a41;
+  background-color: #e6e6e6;
+}
+
+.heroes a:active {
+  background-color: #525252;
+  color: #fafafa;
+}
+
+.heroes .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 2.6rem;
+  margin-right: 0.85rem;
+  padding: 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  color: white;
+  text-align: right;
+  background-color: #405061;
+  border-radius: 6px 0 0 6px;
+}
+
+.add-button {
+  padding: 0.55rem 1.25rem;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  color: white;
+  background-color: #42545C;
+}
+
+button.delete {
+  flex: 0 0 auto;
+  align-self: stretch;
+  margin: 0 0 0 0.5rem;
+  padding: 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1;
+  background-color: white;
+  color: #525252;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+button.delete:hover {
+  background-color: #525252;
+  color: white;
+}

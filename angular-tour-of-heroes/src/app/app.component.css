@@ -1,0 +1,36 @@
+/* AppComponent's private CSS styles */
+:host {
+  display: block;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+nav a {
+  padding: 0.6rem 1.1rem;
+  text-decoration: none;
+  display: inline-block;
+  background-color: #e8e8e8;
+  color: #3d3d3d;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover {
+  color: white;
+  background-color: #42545C;
+}
+
+nav a:active {
+  background-color: black;
+}

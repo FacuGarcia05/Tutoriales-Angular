@@ -1,0 +1,15 @@
+# Angular / Node
+node_modules/
+dist/
+.angular/
+.cache/
+
+# Entorno
+.env
+*.local
+
+# Logs y sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
