@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 
-import { Hero } from '../hero';
+import { Hero, HERO_SPECIALTIES } from '../hero';
 import { HeroService } from '../hero.service';
 
 @Component({
@@ -10,8 +10,12 @@ import { HeroService } from '../hero.service';
 })
 export class HeroesComponent implements OnInit {
   heroes: Hero[] = [];
+  specialties = HERO_SPECIALTIES;
+  selectedSpecialty = 'All';
 
   constructor(private heroService: HeroService) { }
+
+
 
   ngOnInit(): void {
     this.getHeroes();
@@ -19,13 +23,19 @@ export class HeroesComponent implements OnInit {
 
   getHeroes(): void {
     this.heroService.getHeroes()
-    .subscribe(heroes => this.heroes = heroes);
+      .subscribe(heroes => this.heroes = heroes);
   }
 
-  add(name: string): void {
+  get filteredHeroes(): Hero[] {
+    return this.selectedSpecialty === 'All'
+      ? this.heroes
+      : this.heroes.filter(hero => hero.specialty === this.selectedSpecialty);
+  }
+
+  add(name: string, specialty: string): void {
     name = name.trim();
-    if (!name) { return; }
-    this.heroService.addHero({ name } as Hero)
+    if (!name || !specialty) { return; }
+    this.heroService.addHero({ name, specialty } as Hero)
       .subscribe(hero => {
         this.heroes.push(hero);
       });

@@ -1,19 +1,37 @@
 <h2>My Heroes</h2>
 
 <div>
-  <label for="new-hero">Hero name: </label>
+  <label for="new-hero">Hero name:</label>
   <input id="new-hero" #heroName />
 
-  <!-- (click) passes input value to add() and then clears the input -->
-  <button type="button" class="add-button" (click)="add(heroName.value); heroName.value=''">
+  <label for="new-hero-specialty">Specialty:</label>
+  <select id="new-hero-specialty" #heroSpecialty>
+    <option *ngFor="let specialty of specialties" [value]="specialty">
+      {{ specialty }}
+    </option>
+  </select>
+
+  <button type="button" class="add-button" (click)="add(heroName.value, heroSpecialty.value); heroName.value=''">
     Add hero
   </button>
 </div>
 
+<div>
+  <label for="specialty-filter">Filter by specialty:</label>
+  <select id="specialty-filter" [(ngModel)]="selectedSpecialty">
+    <option value="All">All</option>
+    <option *ngFor="let specialty of specialties" [value]="specialty">
+      {{ specialty }}
+    </option>
+  </select>
+</div>
+
 <ul class="heroes">
-  <li *ngFor="let hero of heroes">
+  <li *ngFor="let hero of filteredHeroes">
     <a routerLink="/detail/{{hero.id}}">
-      <span class="badge">{{hero.id}}</span> {{hero.name}}
+      <span class="badge">{{hero.id}}</span>
+      <span class="name">{{hero.name}}</span>
+      <span class="specialty">{{hero.specialty}}</span>
     </a>
     <button type="button" class="delete" title="delete hero" (click)="delete(hero)">x</button>
   </li>
